@@ -1,0 +1,87 @@
+.floating-buttons {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 15px;
+}
+
+/* General Button Style */
+.floating-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  padding: 10px 15px;
+  background-color: #007BFF;
+  color: white;
+  font-size: 18px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.floating-btn:hover {
+  filter: brightness(1.2);
+}
+
+/* WhatsApp Button */
+.floating-btn.whatsapp {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background-color:  #f9a826;
+  padding: 0;
+}
+
+/* Pandit Raj Contact */
+.floating-btn.pandit-contact {
+  background-color: #6f42c1;
+  gap: 10px;
+}
+
+.icon-img {
+  width: 25px;
+  height: 25px;
+}
+
+.contact-label {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Social Buttons Container */
+.social-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.social-buttons a,
+.social-buttons .icon.close {
+  width: 45px;
+  height: 45px;
+  background-color: #333;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.social-buttons a:hover,
+.social-buttons .icon.close:hover {
+  background-color: #555;
+}
+
+.social-buttons .icon.close {
+  background-color: red;
+  font-size: 18px;
+}

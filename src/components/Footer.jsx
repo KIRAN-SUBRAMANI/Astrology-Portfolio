@@ -1,0 +1,71 @@
+import React from 'react';
+import './Footer.css';
+import {
+  FaInstagram,
+  FaYoutube,
+  FaFacebookF,
+  FaTwitter,
+  FaWhatsapp
+} from 'react-icons/fa';
+import { NavLink } from 'react-router-dom';
+
+
+const Footer = () => {
+  return (
+    <footer className="footer-section" aria-label="Site Footer">
+    
+
+      <div className="footer-inner">
+        <div className="footer-column">
+          <h3>About Us</h3>
+          <p>
+            Master Raj offering love marriage, love problem, and palm reading services with
+            trusted guidance grounded in Vedic wisdom.
+          </p>
+        </div>
+
+        <div className="footer-column">
+          <h3>Services</h3>
+          <ul>
+  <li><NavLink to="/services/love-marriage">Love Marriage</NavLink></li>
+  <li><NavLink to="/services/black-magic">Black Magic</NavLink></li>
+  <li><NavLink to="/services/love-problem">Love Problem</NavLink></li>
+  <li><NavLink to="/services/family-problems">Family Problem</NavLink></li>
+  <li><NavLink to="/services/negative-energy">Negative Energy</NavLink></li>
+  <li><NavLink to="/services/business-problems">Business Problem</NavLink></li>
+  <li><NavLink to="/services/evil-eye">Evil Eye</NavLink></li>
+  <li><NavLink to="/services/health-problem">Health Problem</NavLink></li>
+  <li><NavLink to="/services/palm-reading">Palm Reading</NavLink></li>
+  <li><NavLink to="/services/tarot-reading">Tarot Reading</NavLink></li>
+</ul>
+
+        </div>
+
+        <div className="footer-column">
+          <h3>Contact</h3>
+          <ul className="contact-list">
+            <li>📞 <a href="tel:xyz">xyz</a></li>
+            <li>📍 USA</li>
+          </ul>
+        </div>
+
+        <div className="footer-column social-column">
+          <h3>Follow</h3>
+          <div className="social-row">
+            <a href="https://instagram.com/yourprofile" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="social-icon"><FaInstagram /></a>
+<a href="https://facebook.com/yourpage" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="social-icon"><FaFacebookF /></a>
+<a href="https://youtube.com/yourchannel" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="social-icon"><FaYoutube /></a>
+<a href="https://twitter.com/yourhandle" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="social-icon"><FaTwitter /></a>
+
+          </div>
+        </div>
+      </div>
+
+      <div className="footer-bottom">
+        <p>&copy; {new Date().getFullYear()} Astrology Expert. All rights reserved.</p>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

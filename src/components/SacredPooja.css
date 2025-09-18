@@ -1,0 +1,155 @@
+.horizontal-scroll-cards {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: 1rem 0;
+  gap: 1rem;
+  scroll-behavior: smooth;
+}
+
+.scroll-card {
+  flex: 0 0 auto;
+  width: 600px;
+  height: 300px; /* Fixed height for uniformity */
+  border-radius: 10px;
+  background-color: #1a1a1a; /* Dark background */
+  color: white;
+  border: none;
+}
+/* Make all card images same height */
+.scroll-card img {
+  height: 300px; /* Adjust as needed */
+  object-fit: cover;
+
+  width: 600px; /* Adjust as needed */
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+/* Keep card heights uniform */
+.scroll-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Ensure card body stretches evenly */
+.scroll-card .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Desktop layout: 2 rows × 3 columns */
+@media screen and (min-width: 768px) {
+  .horizontal-scroll-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columns */
+    grid-template-rows: repeat(2, auto);   /* 2 rows */
+    gap: 1.5rem;
+    overflow: visible;
+  }
+
+  .scroll-card {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+
+/* Optional: Hide scrollbar for better look */
+.horizontal-scroll-cards::-webkit-scrollbar {
+  display: none;
+}
+.horizontal-scroll-cards {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Make the h2 span white */
+h2 span {
+  color: black;
+}
+
+/* Make pooja title white */
+.card-title {
+  color: white;
+}
+
+/* Make pooja description white */
+.card-text {
+  color: white;
+}
+.card {
+  /* background-color: #1a1a1a; Dark background */
+  border: none;
+}
+.text-muted {
+  color: #ccc !important;
+}
+/* Mobile view: one card fills screen, snap scroll */
+@media (max-width: 768px) {
+  .horizontal-scroll-cards {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .scroll-card {
+    flex: 0 0 100%; /* Full width of screen */
+    scroll-snap-align: start;
+    height: 100vh; /* Full screen height (optional) */
+    display: flex;
+    flex-direction: column;
+  }
+
+  .scroll-card img {
+    width: 100%;
+    height: 50%; /* Top half image */
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+  }
+
+  .scroll-card .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1rem;
+  }
+}
+
+
+/* Equal height cards in mobile view */
+@media (max-width: 768px) {
+  .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%; /* Makes all cards stretch equally */
+  }
+
+  .cards-wrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .card img {
+    
+    object-fit: cover;
+    width: 100%;
+    height: 480px; /* Fixed height for uniformity */
+    border-top-left-radius: 10px;
+  }
+
+  .card-content {
+    flex: 1; /* Pushes the content to fill space evenly */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+}

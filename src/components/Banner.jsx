@@ -1,0 +1,54 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { FaPhoneAlt } from 'react-icons/fa';
+import { useNavigate } from 'react-router-dom';
+import './Banner.css';
+
+const Banner = () => {
+  const navigate = useNavigate();
+
+  const handleHomeClick = () => {
+    navigate('/');
+  };
+  
+  const handleBookClick = (e) => {
+    e.stopPropagation();
+    navigate('/contact');
+  };
+
+  return (
+    <motion.div
+      className="banner-wrapper"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, ease: 'easeOut' }}
+    >
+      <div className="banner-container">
+        {/* LEFT SECTION */}
+        <div className="banner-box clickable" onClick={handleHomeClick}>
+          <p className="banner-subtitle">ALL RELIGIONS ARE WELCOME</p>
+          <h2 className="banner-title">GUARANTEED</h2>
+          <p className="banner-desc">RESULT CUSTOMER SATISFACTION</p>
+        </div>
+
+       
+
+        {/* RIGHT SECTION */}
+        <a href="tel:xyz" className="banner-box right-box phone-link">
+          <div className="phone-icon">
+            <FaPhoneAlt />
+          </div>
+          <div>
+            <h3 className="right-title">GET CONSULTATION</h3>
+            <p className="phone-number">xyz</p>
+          </div>
+        </a>
+        <button className="book-button" onClick={handleBookClick}>
+            BOOK APPOINTMENT
+          </button>
+      </div>
+    </motion.div>
+  );
+};
+
+export default Banner;
